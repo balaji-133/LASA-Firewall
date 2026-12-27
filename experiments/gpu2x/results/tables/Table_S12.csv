@@ -1,0 +1,14 @@
+﻿Parameter,Symbol,Value
+EWMA smoothing factor,λ,0.3
+Tier-1 confidence threshold (initial),τ,0.8
+Latency budget (ms),L_max,20.0
+Hysteresis margin (ms),H,2.0
+Confidence threshold adjustment,Δτ,0.02
+Novelty threshold adjustment,Δe,0.02
+Confidence threshold range,"[τ_min, τ_max]","[0.7, 0.9]"
+Novelty-escalation threshold (initial),e,0.7
+Novelty threshold range,"[e_min, e_max]","[0.6, 0.9]"
+Controller evaluation interval (s),—,1.0
+Latency signal,—,end_to_end
+Recovery criterion (stable intervals),—,3
+Escalation rule,—,"Tier 2 if max(p,1-p) < τ or novelty > e"

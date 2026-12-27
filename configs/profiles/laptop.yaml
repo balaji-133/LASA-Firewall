@@ -1,0 +1,20 @@
+# CPU laptop profile (measured on an i5-1335U: BERT-base trains at ~1-3 samples/s).
+# Real end-to-end results on reduced data; ~5-7 hours total, best run overnight.
+# Numbers are genuine but come from small samples - say so if you quote them.
+datasets:
+  ember:  {per_class_total: 700, holdout: {max_holdout_samples: 600}}
+  malmem: {per_class_total: 700, holdout: {max_holdout_samples: 600}}
+  cicids: {per_class_total: 700, holdout: {max_holdout_samples: 600}}
+teacher: {epochs: 3, patience: 1}
+student: {epochs: 6, patience: 2}
+experiments:
+  seeds: [0, 1, 2]
+controller:
+  latency_budget_ms: auto       # 20 ms is unreachable for a transformer on this CPU
+workload:
+  duration_scale: 0.25          # 60 s conditions -> 15 s
+  repetitions: 2
+  transition_segment_s: 60      # x 0.25 = 15 s per segment
+  sensitivity_segment_s: 60
+  saturation_units: 300
+  drain_timeout_s: 20

@@ -1,0 +1,1 @@
+{"name": "sat_bert_base_r2", "config": "bert_base", "schedule": [], "ctrl": false, "lam": null, "budget_ms": 20.0, "seed": 202, "closed_loop_units": 1500, "run_dir": "/kaggle/working/LASA_work/gpu2x", "snapshot": "/kaggle/working/LASA_work/gpu2x/config_snapshot.yaml"}

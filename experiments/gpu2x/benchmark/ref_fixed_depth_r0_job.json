@@ -1,0 +1,1 @@
+{"name": "ref_fixed_depth_r0", "config": "fixed_depth", "schedule": [["moderate", 25.0, 60.0]], "ctrl": false, "lam": null, "budget_ms": 20.0, "seed": 0, "closed_loop_units": null, "run_dir": "/kaggle/working/LASA_work/gpu2x", "snapshot": "/kaggle/working/LASA_work/gpu2x/config_snapshot.yaml"}

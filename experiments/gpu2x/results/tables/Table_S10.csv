@@ -1,0 +1,49 @@
+﻿Configuration,Kind,Run,F1-score (%),Mean latency (ms),P95 latency (ms),P99 latency (ms)
+LASA-Firewall,offline detection,seed 0,97.805,,,
+LASA-Firewall,offline detection,seed 1,97.483,,,
+LASA-Firewall,offline detection,seed 2,97.855,,,
+LASA-Firewall,offline detection,seed 3,97.83,,,
+LASA-Firewall,offline detection,seed 4,97.686,,,
+LASA-Firewall,workload replay,replay 1,90.814,10.39,25.04,33.09
+LASA-Firewall,workload replay,replay 2,91.036,10.76,25.73,39.07
+LASA-Firewall,workload replay,replay 3,91.826,10.05,24.05,34.75
+Without Tier 0,offline detection,seed 0,97.761,,,
+Without Tier 0,offline detection,seed 1,97.45,,,
+Without Tier 0,offline detection,seed 2,97.808,,,
+Without Tier 0,offline detection,seed 3,97.805,,,
+Without Tier 0,offline detection,seed 4,97.665,,,
+Without Tier 0,workload replay,replay 1,90.928,9.97,21.8,34.12
+Without Tier 0,workload replay,replay 2,91.045,9.97,24.08,36.46
+Without Tier 0,workload replay,replay 3,91.881,9.48,22.37,33.18
+Fixed inference depth,offline detection,seed 0,97.805,,,
+Fixed inference depth,offline detection,seed 1,97.483,,,
+Fixed inference depth,offline detection,seed 2,97.855,,,
+Fixed inference depth,offline detection,seed 3,97.83,,,
+Fixed inference depth,offline detection,seed 4,97.686,,,
+Fixed inference depth,workload replay,replay 1,90.938,13.45,29.52,45.19
+Fixed inference depth,workload replay,replay 2,91.198,13.24,31.63,43.08
+Fixed inference depth,workload replay,replay 3,92.099,13.17,30.4,40.7
+Without knowledge distillation,offline detection,seed 0,97.819,,,
+Without knowledge distillation,offline detection,seed 1,97.379,,,
+Without knowledge distillation,offline detection,seed 2,97.847,,,
+Without knowledge distillation,offline detection,seed 3,97.874,,,
+Without knowledge distillation,offline detection,seed 4,97.754,,,
+Without knowledge distillation,workload replay,replay 1,90.316,9.83,24.47,34.16
+Without knowledge distillation,workload replay,replay 2,90.581,10.46,25.7,37.53
+Without knowledge distillation,workload replay,replay 3,91.919,10.18,23.91,31.85
+Without Tier 2,offline detection,seed 0,97.553,,,
+Without Tier 2,offline detection,seed 1,97.55,,,
+Without Tier 2,offline detection,seed 2,97.55,,,
+Without Tier 2,offline detection,seed 3,97.293,,,
+Without Tier 2,offline detection,seed 4,97.542,,,
+Without Tier 2,workload replay,replay 1,91.393,5.81,9.35,12.26
+Without Tier 2,workload replay,replay 2,91.36,5.87,9.65,13.17
+Without Tier 2,workload replay,replay 3,92.893,5.72,9.43,12.75
+Static lightweight transformer,offline detection,seed 0,97.495,,,
+Static lightweight transformer,offline detection,seed 1,97.484,,,
+Static lightweight transformer,offline detection,seed 2,97.471,,,
+Static lightweight transformer,offline detection,seed 3,97.257,,,
+Static lightweight transformer,offline detection,seed 4,97.507,,,
+Static lightweight transformer,workload replay,replay 1,92.459,3.62,5.34,6.68
+Static lightweight transformer,workload replay,replay 2,92.383,4.03,5.79,7.37
+Static lightweight transformer,workload replay,replay 3,93.592,3.98,5.59,7.48

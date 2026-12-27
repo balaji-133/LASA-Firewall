@@ -1,0 +1,50 @@
+{
+  "fit_seconds": 124.30182694699943,
+  "gbdt_iterations": 200,
+  "t_benign_selected": 0.98,
+  "threshold_selection_on_validation": [
+    {
+      "t_benign": 0.9,
+      "val_false_allow_rate": 0.008666666666666666,
+      "val_resolved_frac": 0.40458333333333335
+    },
+    {
+      "t_benign": 0.95,
+      "val_false_allow_rate": 0.004166666666666667,
+      "val_resolved_frac": 0.35741666666666666
+    },
+    {
+      "t_benign": 0.97,
+      "val_false_allow_rate": 0.0023333333333333335,
+      "val_resolved_frac": 0.3194166666666667
+    },
+    {
+      "t_benign": 0.98,
+      "val_false_allow_rate": 0.0016666666666666668,
+      "val_resolved_frac": 0.28908333333333336
+    },
+    {
+      "t_benign": 0.99,
+      "val_false_allow_rate": 0.0003333333333333333,
+      "val_resolved_frac": 0.22816666666666666
+    },
+    {
+      "t_benign": 0.995,
+      "val_false_allow_rate": 0.00016666666666666666,
+      "val_resolved_frac": 0.1755
+    },
+    {
+      "t_benign": 0.999,
+      "val_false_allow_rate": 0.0,
+      "val_resolved_frac": 0.04675
+    }
+  ],
+  "pca_components": 32,
+  "envelope_quantiles": [
+    0.005,
+    0.995
+  ],
+  "max_violations_frac": 0.05,
+  "anomaly_quantile_max": 0.99,
+  "rolling_window": 2000
+}

@@ -1,0 +1,22 @@
+# Smoke test: tiny data, 2 seeds, 1-2 epochs. Checks that every stage runs
+# end-to-end (~20-30 min on a laptop CPU, most of it the one-off EMBER scan).
+# The numbers it produces are NOT meaningful results.
+datasets:
+  ember:  {per_class_total: 300, holdout: {max_holdout_samples: 200}}
+  malmem: {per_class_total: 300, holdout: {max_holdout_samples: 200}}
+  cicids: {per_class_total: 300, holdout: {max_holdout_samples: 200}}
+teacher: {epochs: 1, patience: 1}
+student: {epochs: 2, patience: 1}
+experiments:
+  seeds: [0, 1]
+  lambda_sweep: [0.1, 0.3, 0.7]
+controller:
+  latency_budget_ms: auto
+workload:
+  duration_scale: 0.1
+  repetitions: 1
+  warmup_units: 10
+  transition_segment_s: 40      # x duration_scale = 4 s per segment
+  sensitivity_segment_s: 40
+  saturation_units: 60
+  drain_timeout_s: 10

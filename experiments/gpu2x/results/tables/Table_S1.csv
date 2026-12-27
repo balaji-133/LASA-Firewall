@@ -1,0 +1,4 @@
+﻿Configuration,F1-score (%),P95 latency (ms),P99 latency (ms),F1/P95 ratio (% per ms)
+Static lightweight transformer,97.44,5.57 ± 0.23,7.18 ± 0.43,17.482
+BERT-base,97.61,24.09 ± 0.17,33.69 ± 1.90,4.051
+LASA-Firewall,97.73,24.94 ± 0.85,35.64 ± 3.09,3.918

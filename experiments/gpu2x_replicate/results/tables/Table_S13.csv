@@ -1,0 +1,16 @@
+﻿Configuration,Metric,n,Mean,SD,t critical,95% CI lower,95% CI upper
+Static lightweight transformer,Accuracy,5,97.462,0.05,2.776,97.4,97.525
+BERT-base,Accuracy,5,97.552,0.262,2.776,97.227,97.877
+LASA-Firewall,Accuracy,5,97.694,0.183,2.776,97.467,97.922
+Static lightweight transformer,F1-score,5,97.448,0.052,2.776,97.384,97.512
+BERT-base,F1-score,5,97.537,0.271,2.776,97.2,97.874
+LASA-Firewall,F1-score,5,97.68,0.189,2.776,97.446,97.915
+Static lightweight transformer,Precision,5,97.997,0.108,2.776,97.864,98.131
+BERT-base,Precision,5,98.112,0.322,2.776,97.712,98.512
+LASA-Firewall,Precision,5,98.254,0.177,2.776,98.035,98.474
+Static lightweight transformer,Recall,5,96.905,0.139,2.776,96.732,97.078
+BERT-base,Recall,5,96.972,0.65,2.776,96.164,97.78
+LASA-Firewall,Recall,5,97.114,0.402,2.776,96.614,97.614
+Static lightweight transformer,ROC-AUC,5,0.9963,0.0001,2.776,0.9961,0.9964
+BERT-base,ROC-AUC,5,0.997,0.0004,2.776,0.9965,0.9974
+LASA-Firewall,ROC-AUC,5,0.9975,0.0002,2.776,0.9973,0.9977

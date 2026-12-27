@@ -1,0 +1,12 @@
+# Same as gpu.yaml but with twice the samples. Estimated 8.5-9 hours on a free Kaggle T4 (limit 12 h).
+paths:
+  work_dir: "/kaggle/working/LASA_work"
+  hf_cache: "/kaggle/working/hf_cache"
+datasets:                          # per class: 70% train / 15% val / 15% test
+  ember:  {per_class_total: 40000}
+  malmem: {per_class_total: 10000}
+  cicids: {per_class_total: 40000}
+teacher: {epochs: 4, patience: 2}
+student: {epochs: 10, patience: 3}
+workload:
+  workers: 1

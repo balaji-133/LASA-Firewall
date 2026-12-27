@@ -1,0 +1,1 @@
+{"name": "ref_no_kd_r1", "config": "no_kd", "schedule": [["moderate", 25.0, 60.0]], "ctrl": true, "lam": null, "budget_ms": 20.0, "seed": 1, "closed_loop_units": null, "run_dir": "/kaggle/working/LASA_work/gpu2x", "snapshot": "/kaggle/working/LASA_work/gpu2x/config_snapshot.yaml"}

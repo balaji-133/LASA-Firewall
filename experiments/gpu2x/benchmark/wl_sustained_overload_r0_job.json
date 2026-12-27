@@ -1,0 +1,1 @@
+{"name": "wl_sustained_overload_r0", "config": "lasa", "schedule": [["sustained_overload", 100.0, 60.0]], "ctrl": true, "lam": null, "budget_ms": 20.0, "seed": 100, "closed_loop_units": null, "run_dir": "/kaggle/working/LASA_work/gpu2x", "snapshot": "/kaggle/working/LASA_work/gpu2x/config_snapshot.yaml"}

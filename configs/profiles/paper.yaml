@@ -1,0 +1,3 @@
+# Full Table S8 sample sizes and Table S9 training settings (10 epochs, patience 3),
+# 5 seeds. Needs a CUDA GPU and a lot of time (BERT-base on 280k-600k samples x 5
+# seeds is several GPU-days on an RTX 3060 / T4). Every stage resumes if stopped.

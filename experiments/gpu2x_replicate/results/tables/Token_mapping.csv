@@ -1,0 +1,4 @@
+﻿Dataset,Raw features,Features after preprocessing,Dropped (constant on train),log1p-transformed,Features per token (chunk),Feature tokens,Sequence length ([CLS]+tokens),Zero-pad slots,Max sequence length,Truncation
+EMBER,2381,2340,41,1399,19,124,125,16,128,none
+CIC-MalMem-2022,55,52,3,22,1,52,53,0,128,none
+CICIDS2017,78,70,8,42,1,70,71,0,128,none

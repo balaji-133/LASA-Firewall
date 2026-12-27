@@ -1,0 +1,6 @@
+﻿Workload condition,Arrival rate (units/s),Configured duration (s),Duration scale,Executed duration (s),Generated units,Arrival process
+low,10,60,1.0,60.0 ± 0.0,576 ± 16,poisson
+moderate,25,60,1.0,60.0 ± 0.0,1478 ± 66,poisson
+high,50,60,1.0,60.0 ± 0.0,2951 ± 67,poisson
+burst,100,10,1.0,10.0 ± 0.0,986 ± 32,poisson
+sustained overload,100,60,1.0,60.0 ± 0.0,6000 ± 91,poisson

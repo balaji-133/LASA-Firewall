@@ -1,0 +1,22 @@
+﻿Dataset,Benign-confidence threshold,Validation false-allow rate (%),Validation units resolved at Tier 0 (%),Selected
+EMBER,0.9,0.767,40.57,False
+EMBER,0.95,0.4,35.84,False
+EMBER,0.97,0.233,32.26,False
+EMBER,0.98,0.133,28.96,True
+EMBER,0.99,0.017,23.4,False
+EMBER,0.995,0.0,17.49,False
+EMBER,0.999,0.0,4.42,False
+CIC-MalMem-2022,0.9,0.0,48.1,True
+CIC-MalMem-2022,0.95,0.0,48.1,False
+CIC-MalMem-2022,0.97,0.0,48.1,False
+CIC-MalMem-2022,0.98,0.0,48.1,False
+CIC-MalMem-2022,0.99,0.0,48.1,False
+CIC-MalMem-2022,0.995,0.0,48.07,False
+CIC-MalMem-2022,0.999,0.0,48.07,False
+CICIDS2017,0.9,0.033,48.48,True
+CICIDS2017,0.95,0.033,48.48,False
+CICIDS2017,0.97,0.033,48.45,False
+CICIDS2017,0.98,0.033,48.44,False
+CICIDS2017,0.99,0.033,48.35,False
+CICIDS2017,0.995,0.017,48.15,False
+CICIDS2017,0.999,0.0,47.2,False

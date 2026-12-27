@@ -1,0 +1,6 @@
+﻿EWMA smoothing factor λ,Mean latency (ms),P95 latency (ms),F1-score (%),Tier-2 invocation (%),"Controller changes per 1,000 intervals",Control intervals
+0.1,18.17,54.96,91.08,19.7,83,121
+0.2,18.68,57.44,91.08,19.7,140,121
+0.3,18.41,53.74,91.08,19.8,140,121
+0.5,18.71,57.99,91.08,19.9,215,121
+0.7,20.65,65.53,91.08,19.9,264,121

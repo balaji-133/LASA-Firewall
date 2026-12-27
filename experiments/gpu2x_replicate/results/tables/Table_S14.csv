@@ -1,0 +1,19 @@
+﻿Parameter,Value
+Processor,Intel(R) Xeon(R) CPU @ 2.00GHz
+Cores / threads,2 / 4
+GPU,Tesla T4
+System memory (GB),33.66
+Operating system,Linux 6.18.67+ (#1 SMP Mon Dec 14 17:18:00 UTC 2026)
+Python,3.13.16
+PyTorch,2.11.0+cu130
+Transformers,4.57.6
+CUDA,13.0
+Inference batch size (units),1
+Concurrent workers,1
+Warm-up units (discarded),50
+Repetitions per measurement,3
+Replay datasets / partitions,"ember, malmem, cicids / test_and_holdout"
+Arrival process,poisson
+Resource sampling,psutil process CPU% (normalised to all logical cores) and RSS every 0.5 s; GPU via NVML when a CUDA GPU is present
+Latency definition,end-to-end = completion − scheduled arrival (queue + service)
+Throughput definition,units completed within the segment / segment duration

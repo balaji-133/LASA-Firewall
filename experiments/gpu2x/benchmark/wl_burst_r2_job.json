@@ -1,0 +1,1 @@
+{"name": "wl_burst_r2", "config": "lasa", "schedule": [["burst", 100.0, 10.0]], "ctrl": true, "lam": null, "budget_ms": 20.0, "seed": 102, "closed_loop_units": null, "run_dir": "/kaggle/working/LASA_work/gpu2x", "snapshot": "/kaggle/working/LASA_work/gpu2x/config_snapshot.yaml"}

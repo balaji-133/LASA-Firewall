@@ -1,0 +1,7 @@
+﻿Workload transition,Adapted in n/N replays,Adaptation delay (ms),Direction,Already adapting before transition (n/N),P95 latency after adaptation (ms),Recovered in n/N replays,Recovery time (ms),Controller changes in segment
+low -> moderate,3/3,1 ± 0,"allow-more-tier2, reduce-tier2",1/3,24.45 ± 1.46,0/3,n/a,2.0 ± 1.0
+moderate -> high,0/3,n/a,none,0/3,34.71 ± 1.26,0/3,n/a,0.0 ± 0.0
+high -> burst,0/3,n/a,none,0/3,75.47 ± 4.92,0/3,n/a,0.0 ± 0.0
+burst -> moderate,0/3,n/a,none,0/3,24.35 ± 1.38,0/3,n/a,0.0 ± 0.0
+moderate -> high,0/3,n/a,none,0/3,35.03 ± 3.60,0/3,n/a,0.0 ± 0.0
+high -> low,2/3,8001 ± 1414,allow-more-tier2,0/3,23.54 ± 0.17,0/3,n/a,5.3 ± 4.7

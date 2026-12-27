@@ -1,0 +1,10 @@
+﻿Dataset,Held-out family / attack category,Samples available,Samples evaluated,Split seed,Holdout partition id
+EMBER,sality,18572,3342,2024,906f4579484c3f8a
+EMBER,fareit,10955,1950,2024,906f4579484c3f8a
+EMBER,bladabindi,3930,708,2024,906f4579484c3f8a
+CIC-MalMem-2022,Spyware-Gator,2200,2141,2024,bac6a2e2232578cb
+CIC-MalMem-2022,Spyware-CWS,2000,1941,2024,bac6a2e2232578cb
+CIC-MalMem-2022,Trojan-Emotet,1967,1918,2024,bac6a2e2232578cb
+CICIDS2017,DoS GoldenEye,10293,2621,2024,4e2096d969924bf1
+CICIDS2017,FTP-Patator,7938,1986,2024,4e2096d969924bf1
+CICIDS2017,DoS Slowhttptest,5499,1393,2024,4e2096d969924bf1

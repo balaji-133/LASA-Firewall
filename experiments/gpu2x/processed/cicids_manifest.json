@@ -1,0 +1,133 @@
+{
+  "dataset": "cicids",
+  "split_seed": 2024,
+  "held_out_families": [
+    "DoS GoldenEye",
+    "DoS Slowhttptest",
+    "FTP-Patator"
+  ],
+  "family_counts": [
+    {
+      "family": "DoS Hulk",
+      "count": 231073,
+      "held_out": false
+    },
+    {
+      "family": "PortScan",
+      "count": 158930,
+      "held_out": false
+    },
+    {
+      "family": "DDoS",
+      "count": 128027,
+      "held_out": false
+    },
+    {
+      "family": "DoS GoldenEye",
+      "count": 10293,
+      "held_out": true
+    },
+    {
+      "family": "FTP-Patator",
+      "count": 7938,
+      "held_out": true
+    },
+    {
+      "family": "SSH-Patator",
+      "count": 5897,
+      "held_out": false
+    },
+    {
+      "family": "DoS slowloris",
+      "count": 5796,
+      "held_out": false
+    },
+    {
+      "family": "DoS Slowhttptest",
+      "count": 5499,
+      "held_out": true
+    },
+    {
+      "family": "Bot",
+      "count": 1966,
+      "held_out": false
+    },
+    {
+      "family": "Web Attack --- Brute Force",
+      "count": 1507,
+      "held_out": false
+    },
+    {
+      "family": "Web Attack --- XSS",
+      "count": 652,
+      "held_out": false
+    },
+    {
+      "family": "Infiltration",
+      "count": 36,
+      "held_out": false
+    },
+    {
+      "family": "Web Attack --- Sql Injection",
+      "count": 21,
+      "held_out": false
+    },
+    {
+      "family": "Heartbleed",
+      "count": 11,
+      "held_out": false
+    }
+  ],
+  "preprocessing": {
+    "n_features_in": 78,
+    "n_features_out": 70,
+    "dropped_constant": [
+      "Bwd PSH Flags",
+      "Bwd URG Flags",
+      "Fwd Avg Bytes/Bulk",
+      "Fwd Avg Packets/Bulk",
+      "Fwd Avg Bulk Rate",
+      "Bwd Avg Bytes/Bulk",
+      "Bwd Avg Packets/Bulk",
+      "Bwd Avg Bulk Rate"
+    ],
+    "log_transformed": 42,
+    "categorical_frequency_encoded": [
+      "Destination Port"
+    ]
+  },
+  "partitions": {
+    "train": {
+      "n": 56000,
+      "benign": 28000,
+      "malicious": 28000,
+      "partition_id": "7c14541603cd1491",
+      "families": null
+    },
+    "val": {
+      "n": 12000,
+      "benign": 6000,
+      "malicious": 6000,
+      "partition_id": "58e90829c5aac1bb",
+      "families": null
+    },
+    "test": {
+      "n": 12000,
+      "benign": 6000,
+      "malicious": 6000,
+      "partition_id": "b26b14065f0a09c3",
+      "families": null
+    },
+    "holdout": {
+      "n": 6000,
+      "benign": 0,
+      "malicious": 6000,
+      "partition_id": "4e2096d969924bf1",
+      "families": {
+        "DoS GoldenEye": 2621,
+        "FTP-Patator": 1986,
+        "DoS Slowhttptest": 1393
+      }
+    }
+  }
+}

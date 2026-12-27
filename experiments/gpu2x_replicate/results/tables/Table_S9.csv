@@ -1,0 +1,13 @@
+﻿Parameter,Teacher (BERT-base),Student (Tier 1)
+Initialisation,bert-base-uncased,huawei-noah/TinyBERT_General_4L_312D
+Encoder layers,12,4
+Hidden dimension,768,312
+Attention heads,12,12
+Attention head dimension,64,26
+Feed-forward dimension,3072,1200
+Max sequence length,128,128
+Activation / dropout,gelu / 0.1,gelu / 0.1
+Parameters (EMBER),"110,798,594","15,027,290"
+Optimiser / LR / batch,AdamW / 2e-05 / 32,AdamW / 2e-05 / 32
+Max epochs / patience,4 / 2,10 / 3
+Loss,cross-entropy,"β·CE + (1-β)·T²·KL, β=0.5, T=4.0"

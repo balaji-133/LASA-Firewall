@@ -1,0 +1,4 @@
+﻿Model configuration,CPU utilization (%),GPU utilization (%),Peak memory (GB),Model parameters (GB),Saturation throughput (units/s),CPU at saturation (%),Mean latency (ms)
+Static lightweight transformer,2.3 ± 0.0,3.8 ± 0.2,2.21 ± 0.00,0.174 ± 0.000,296.3 ± 5.6,23.0 ± 0.4,3.76 ± 0.01
+BERT-base,6.9 ± 0.1,24.1 ± 0.3,2.95 ± 0.01,1.315 ± 0.000,111.2 ± 1.2,24.9 ± 0.2,12.85 ± 0.08
+LASA-Firewall,14.9 ± 0.3,9.5 ± 1.0,2.29 ± 0.01,1.490 ± 0.000,123.6 ± 1.4,48.4 ± 0.5,10.82 ± 0.08

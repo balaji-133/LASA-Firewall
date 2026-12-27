@@ -1,0 +1,13 @@
+# Single free cloud GPU (Kaggle T4/P100 or Colab T4). Roughly 6-9 hours (smoke took 13 min on a T4).
+# Larger samples, 5 seeds, full workload durations.
+paths:
+  work_dir: "/kaggle/working/LASA_work"      # change for Colab: "/content/LASA_work"
+  hf_cache: "/kaggle/working/hf_cache"
+datasets:
+  ember:  {per_class_total: 20000}
+  malmem: {per_class_total: 5000}
+  cicids: {per_class_total: 20000}
+teacher: {epochs: 4, patience: 2}
+student: {epochs: 10, patience: 3}
+workload:
+  workers: 1                    # one GPU: serialise inference calls

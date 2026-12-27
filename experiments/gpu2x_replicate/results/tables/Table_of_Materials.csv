@@ -1,0 +1,22 @@
+﻿Name,Category,Manufacturer / source,Model / version,Identifier / URL,Comments
+Processor,Hardware,,Intel(R) Xeon(R) CPU @ 2.00GHz,,2 cores / 4 threads
+System memory,Hardware,,33.66 GB,,
+GPU,Hardware,,Tesla T4,,CUDA 13.0
+Operating system,Software,,Linux 6.18.67+ (#1 SMP Mon Dec 14 17:18:00 UTC 2026),,
+Python,Software,Python Software Foundation,3.13.16,https://www.python.org,
+PyTorch,Software library,PyTorch Foundation,2.11.0+cu130,https://pytorch.org,
+Transformers,Software library,Hugging Face,4.57.6,https://github.com/huggingface/transformers,
+scikit-learn,Software library,scikit-learn developers,1.6.1,https://scikit-learn.org,
+NumPy,Software library,NumPy developers,2.1.3,https://numpy.org,
+pandas,Software library,pandas developers,2.3.3,https://pandas.pydata.org,
+SciPy,Software library,SciPy developers,1.16.3,https://scipy.org,
+Matplotlib,Software library,Matplotlib developers,3.10.0,https://matplotlib.org,
+psutil,Software library,G. Rodola,5.9.5,https://github.com/giampaolo/psutil,CPU / memory sampling
+PyYAML,Software library,PyYAML developers,6.0.3,https://pyyaml.org,
+openpyxl,Software library,openpyxl developers,3.1.5,https://openpyxl.readthedocs.io,
+Streamlit,Software library,Snowflake Inc.,not installed,https://streamlit.io,results dashboard
+EMBER,Dataset,Elastic,ember2018 (feature version 2),https://github.com/elastic/ember,doi:10.48550/arXiv.1804.04637
+CIC-MalMem-2022,Dataset,"Canadian Institute for Cybersecurity, UNB",Obfuscated-MalMem2022.csv,https://www.unb.ca/cic/datasets/malmem-2022.html,doi:10.5220/0010908200003120
+CICIDS2017,Dataset,"Canadian Institute for Cybersecurity, UNB",MachineLearningCVE CSVs,https://www.unb.ca/cic/datasets/ids-2017.html,doi:10.5220/0006639801080116
+BERT-base (uncased),Pretrained model,Google / Hugging Face Hub,bert-base-uncased,https://huggingface.co/bert-base-uncased,teacher initialisation
+TinyBERT General 4L-312D,Pretrained model,Huawei Noah's Ark Lab / Hugging Face Hub,huawei-noah/TinyBERT_General_4L_312D,https://huggingface.co/huawei-noah/TinyBERT_General_4L_312D,student initialisation

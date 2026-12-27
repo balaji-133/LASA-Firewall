@@ -1,0 +1,4 @@
+﻿Tier,Implemented component,Units reaching tier (%),Units resolved at tier (%),Measured stage time mean (ms),Measured stage time P95 (ms)
+Tier 0,GBDT + heuristic envelope + Mahalanobis anomaly,100.0,28.73,2.72,3.77
+Tier 1,Distilled 4-layer transformer + novelty score,71.27,50.43,3.65,4.25
+Tier 2,BERT-base teacher re-inspection + probability fusion,20.84,20.84,13.77,15.45

@@ -1,0 +1,131 @@
+{
+  "dataset": "malmem",
+  "split_seed": 2024,
+  "held_out_families": [
+    "Spyware-CWS",
+    "Spyware-Gator",
+    "Trojan-Emotet"
+  ],
+  "family_counts": [
+    {
+      "family": "Spyware-Transponder",
+      "count": 2410,
+      "held_out": false
+    },
+    {
+      "family": "Spyware-Gator",
+      "count": 2200,
+      "held_out": true
+    },
+    {
+      "family": "Ransomware-Shade",
+      "count": 2128,
+      "held_out": false
+    },
+    {
+      "family": "Spyware-CWS",
+      "count": 2000,
+      "held_out": true
+    },
+    {
+      "family": "Trojan-Scar",
+      "count": 2000,
+      "held_out": false
+    },
+    {
+      "family": "Spyware-180solutions",
+      "count": 2000,
+      "held_out": false
+    },
+    {
+      "family": "Ransomware-Ako",
+      "count": 2000,
+      "held_out": false
+    },
+    {
+      "family": "Trojan-Refroso",
+      "count": 2000,
+      "held_out": false
+    },
+    {
+      "family": "Ransomware-Conti",
+      "count": 1988,
+      "held_out": false
+    },
+    {
+      "family": "Trojan-Emotet",
+      "count": 1967,
+      "held_out": true
+    },
+    {
+      "family": "Ransomware-Maze",
+      "count": 1958,
+      "held_out": false
+    },
+    {
+      "family": "Trojan-Zeus",
+      "count": 1950,
+      "held_out": false
+    },
+    {
+      "family": "Ransomware-Pysa",
+      "count": 1717,
+      "held_out": false
+    },
+    {
+      "family": "Trojan-Reconyc",
+      "count": 1570,
+      "held_out": false
+    },
+    {
+      "family": "Spyware-TIBS",
+      "count": 1410,
+      "held_out": false
+    }
+  ],
+  "preprocessing": {
+    "n_features_in": 55,
+    "n_features_out": 52,
+    "dropped_constant": [
+      "pslist.nprocs64bit",
+      "handles.nport",
+      "svcscan.interactive_process_services"
+    ],
+    "log_transformed": 22,
+    "categorical_frequency_encoded": []
+  },
+  "partitions": {
+    "train": {
+      "n": 14000,
+      "benign": 7000,
+      "malicious": 7000,
+      "partition_id": "8956ceb02d13184e",
+      "families": null
+    },
+    "val": {
+      "n": 3000,
+      "benign": 1500,
+      "malicious": 1500,
+      "partition_id": "c8712f09952d39b4",
+      "families": null
+    },
+    "test": {
+      "n": 3000,
+      "benign": 1500,
+      "malicious": 1500,
+      "partition_id": "77f993e6a1991ade",
+      "families": null
+    },
+    "holdout": {
+      "n": 6000,
+      "benign": 0,
+      "malicious": 6000,
+      "partition_id": "bac6a2e2232578cb",
+      "families": {
+        "Spyware-Gator": 2141,
+        "Spyware-CWS": 1941,
+        "Trojan-Emotet": 1918
+      }
+    }
+  }
+}

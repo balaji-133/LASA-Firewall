@@ -1,0 +1,8 @@
+# Copy this file to configs/local.yaml (git-ignored) to set paths for your own machine.
+# Anything here overrides configs/base.yaml; profiles and --set still override it.
+paths:
+  work_dir: "D:/LASA_work"            # where runs are written (needs several GB)
+  hf_cache: "D:/LASA_work/hf_cache"   # Hugging Face model cache
+  # ember_dir:  "D:/data/ember2018"
+  # malmem_csv: "D:/data/Obfuscated-MalMem2022.csv"
+  # cicids_dir: "D:/data/MachineLearningCVE"

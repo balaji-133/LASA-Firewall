@@ -1,0 +1,7 @@
+﻿Configuration,Tier 0,Adaptive controller,Knowledge distillation,Tier 2,"P95 latency (ms), mean ± SD of 3 replays","F1-score (%), mean ± SD of 5 seeds"
+LASA-Firewall,✓,✓,✓,✓,25.28 ± 0.73,97.68 ± 0.19
+Without Tier 0,X,✓,✓,✓,22.47 ± 0.14,97.65 ± 0.19
+Fixed inference depth,✓,X,✓,✓,29.73 ± 1.52,97.68 ± 0.19
+Without knowledge distillation,✓,✓,X,✓,26.11 ± 0.81,97.77 ± 0.06
+Without Tier 2,✓,✓,✓,X,10.01 ± 0.32,97.50 ± 0.06
+Static lightweight transformer,X,X,✓,X,5.41 ± 0.14,97.45 ± 0.05

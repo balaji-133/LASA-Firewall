@@ -1,0 +1,46 @@
+{
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 0.2847517669605357,
+      "val_loss": 0.17544351518154144,
+      "val_acc": 0.9378333333333333,
+      "seconds": 362.50756299700004
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.14410831531243665,
+      "val_loss": 0.14259953796863556,
+      "val_acc": 0.94925,
+      "seconds": 365.565554741
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.1016819674583551,
+      "val_loss": 0.14790646731853485,
+      "val_acc": 0.95425,
+      "seconds": 365.18971791700005
+    },
+    {
+      "epoch": 4,
+      "train_loss": 0.0728037148799215,
+      "val_loss": 0.1539738029241562,
+      "val_acc": 0.957,
+      "seconds": 363.95525348599995
+    }
+  ],
+  "best_epoch": 2,
+  "best_val_loss": 0.14259953796863556,
+  "train_seconds": 1458.591631107,
+  "parameters": 110798594,
+  "layout": {
+    "n_features": 2340,
+    "chunk": 19,
+    "n_tokens": 124,
+    "seq_len": 125,
+    "pad": 16,
+    "max_seq_len": 128,
+    "truncated": false
+  },
+  "temperature": 1.3354421298198458
+}

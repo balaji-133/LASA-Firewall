@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# Machine-specific settings and private notes (not part of the publication)
+configs/local.yaml
+PROGRESS.md
+GUIDE.md
+
+# Run outputs written locally (published run is in experiments/, checkpoints in the GitHub release)
+runs/
+experiments/*/models/
+experiments/*/cache/
+experiments/*/processed/*.npz
+experiments/*/results/release/
+experiments/*/results/reviewer_report.html
+experiments/*/results/*_rebuild.log
+
+# Raw data, manuscript and archives are never committed
+datasets/
+*.docx
+*.zip

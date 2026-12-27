@@ -1,0 +1,271 @@
+# =====================================================================
+# LASA-Firewall - master configuration
+# ---------------------------------------------------------------------
+# Every number used by the code lives in this file (or in a profile that
+# overrides it). Nothing is hard-coded in Python. Values marked [paper]
+# are taken from the manuscript (Supplementary Tables S9, S11, S12, S14);
+# values marked [impl] are implementation choices that the manuscript did
+# not specify and that the reviewer asked to be stated explicitly.
+# =====================================================================
+
+paths:
+  # Relative paths are resolved against the repository root. Machine-specific
+  # paths go in configs/local.yaml (git-ignored), see configs/local.example.yaml.
+  # Raw datasets (download instructions: README, section "Datasets").
+  ember_dir: "../datasets/EMBER/ember2018"
+  malmem_csv: "../datasets/Malware Memory Analysis dta/Obfuscated-MalMem2022.csv"
+  cicids_dir: "../datasets/CICDS2017/MachineLearningCSV (1)/MachineLearningCVE"
+  # Optional: manuscript .docx whose red text holds the reviewer comments (not public;
+  # if the file is absent the report is built without the comment-by-comment section).
+  manuscript_docx: "../76941R1(1).docx"
+  # Everything the code produces (processed data, checkpoints, logs, figures,
+  # tables, report): <work_dir>/<profile>/. Needs a few GB of free space.
+  work_dir: "runs"
+  hf_cache: "runs/hf_cache"
+
+runtime:
+  device: "auto"            # auto | cpu | cuda
+  torch_threads: 0          # 0 = number of physical cores
+  log_level: "INFO"
+
+datasets:
+  enabled: [ember, malmem, cicids]
+
+  # ------------------------------------------------------------------
+  # Partitioning [paper]: 70:15:15 train/val/test of the *known* classes,
+  # balanced benign/malicious. Counts are per class. The paper's Table S8
+  # values are used in the "paper" profile; smaller profiles override them.
+  # ------------------------------------------------------------------
+  split_ratios: [0.70, 0.15, 0.15]
+  split_seed: 2024            # [impl] fixed across the five runs (partition id)
+
+  ember:
+    per_class_total: 200000   # [paper] S8: 140k+30k+30k per class
+    family_field: "avclass"
+    holdout:                  # unseen-family protocol
+      strategy: "auto"        # auto | list
+      families: []            # used when strategy == list
+      n_families: 3           # [impl]
+      min_count: 2000         # [impl] only families with >= this many samples
+      max_rank_excluded: 1    # [impl] never hold out the N most frequent families
+      max_holdout_samples: 6000   # [impl] cap on evaluated held-out samples
+    scan_bytes: 400           # [impl] bytes of each JSON line scanned for metadata
+
+  malmem:
+    per_class_total: 5000     # [paper] S8: 3500+750+750 per class
+    label_column: "Class"
+    benign_value: "Benign"
+    family_column: "Category"
+    family_tokens: 2          # "Ransomware-Ako-<hash>.raw" -> "Ransomware-Ako"
+    leak_columns: ["Category", "Class"]   # [paper] excluded from inputs
+    holdout:
+      strategy: "auto"
+      families: []
+      n_families: 3
+      min_count: 1000
+      max_rank_excluded: 0
+      max_holdout_samples: 6000
+
+  cicids:
+    per_class_total: 428572   # [paper] S8: 300000+64286+64286 per class
+    label_column: "Label"
+    benign_value: "BENIGN"
+    categorical_columns: ["Destination Port"]   # [paper] numerically encoded
+    holdout:
+      strategy: "auto"
+      families: []
+      n_families: 3
+      min_count: 1000
+      max_rank_excluded: 3      # never hold out DoS Hulk / PortScan / DDoS
+      max_holdout_samples: 6000
+    read_chunksize: 200000
+
+preprocessing:
+  log1p_heavy_tailed: true    # [impl] signed log1p before standardisation
+  heavy_tail_skew: 5.0        # [impl] |skew| above which a feature is log-transformed
+  clip_z: 10.0                # [impl] clip standardised values to [-clip, clip]
+  drop_constant: true         # [impl] drop zero-variance features (train only)
+
+# ----------------------------------------------------------------------
+# Feature-token mapping [impl] (reviewer comment: "feature order/token mapping
+# (including padding/truncation)").
+# Features keep their dataset-native column order. Each token packs
+# `chunk` consecutive features; chunk = ceil(F / (max_seq_len - 1)) so that
+# the sequence ([CLS] + tokens) always fits in max_seq_len -> no truncation.
+# The last chunk is zero-padded and its pad positions are masked out.
+# ----------------------------------------------------------------------
+tokenizer:
+  max_seq_len: 128            # [paper] S9
+
+# ----------------------------------------------------------------------
+# Tier 0 - statistical + heuristic pre-filter [paper: GBDT + heuristic rules
+# + Mahalanobis anomaly vs. rolling baseline]
+# ----------------------------------------------------------------------
+tier0:
+  gbdt:
+    max_iter: 200
+    learning_rate: 0.1
+    max_leaf_nodes: 31
+    early_stopping: true
+    validation_fraction: 0.1
+  heuristics:
+    envelope_quantiles: [0.005, 0.995]   # benign envelope learnt on train benign
+    max_violations_frac: 0.05            # > this fraction of features outside -> suspicious
+  mahalanobis:
+    pca_components: 32
+    rolling_window: 2000                 # baseline = last N Tier-0-allowed units
+    anomaly_quantile_max: 0.99           # anomaly score (ECDF) must be <= this to allow
+  # Threshold on benign confidence is *selected on the validation partition*:
+  # the smallest threshold whose Tier-0 false-allow rate on validation
+  # malicious samples is <= target.
+  target_false_allow_rate: 0.002
+  benign_conf_grid: [0.90, 0.95, 0.97, 0.98, 0.99, 0.995, 0.999]
+  resolve_malicious: false               # [paper] Tier-0 outputs Allow / Suspicious only
+
+# ----------------------------------------------------------------------
+# Transformers [paper S9]
+# ----------------------------------------------------------------------
+teacher:
+  init_from: "bert-base-uncased"   # HF id, or "scratch" for random init
+  hidden_size: 768
+  num_layers: 12
+  num_heads: 12
+  intermediate_size: 3072
+  dropout: 0.1
+  activation: "gelu"
+  lr: 2.0e-5
+  epochs: 10
+  patience: 3
+  batch_size: 32
+  weight_decay: 0.01
+  warmup_ratio: 0.06
+  new_layer_lr_mult: 50     # [impl] feature tokenizer + head are new: 2e-5 x 50 = 1e-3
+
+student:
+  # [impl] general-distilled TinyBERT-4 weights (same shape as the paper's student);
+  # set to "scratch" for random initialisation
+  init_from: "huawei-noah/TinyBERT_General_4L_312D"
+  hidden_size: 312
+  num_layers: 4
+  num_heads: 12
+  intermediate_size: 1200
+  dropout: 0.1
+  activation: "gelu"
+  lr: 2.0e-5
+  epochs: 10
+  patience: 3
+  batch_size: 32
+  weight_decay: 0.01
+  warmup_ratio: 0.06
+  new_layer_lr_mult: 50
+
+distillation:
+  temperature: 4.0          # [paper]
+  beta: 0.5                 # [paper] supervised-loss coefficient (1-beta for KD)
+
+calibration:
+  temperature_scaling: true # [impl] fitted on validation partition
+
+# ----------------------------------------------------------------------
+# Novelty score [impl] - class-conditional Mahalanobis distance of the
+# student's [CLS] embedding (shared covariance, Ledoit-Wolf shrinkage),
+# converted to [0,1] by the ECDF of validation-partition distances.
+# ----------------------------------------------------------------------
+novelty:
+  shrinkage: true
+
+# ----------------------------------------------------------------------
+# Tier 2 [paper: teacher transformer re-inspection]. Final probability =
+# w * p_teacher + (1-w) * p_student, w selected on validation by F1.
+# ----------------------------------------------------------------------
+tier2:
+  fusion_weight_grid: [1.0, 0.9, 0.8, 0.7, 0.6, 0.5]
+decision_threshold: 0.5
+
+# ----------------------------------------------------------------------
+# Adaptive controller [paper S12 + Eqs. 2-9]
+# ----------------------------------------------------------------------
+controller:
+  ewma_lambda: 0.30
+  tau_init: 0.80
+  tau_min: 0.70
+  tau_max: 0.90
+  delta_tau: 0.02
+  e_init: 0.70
+  e_min: 0.60
+  e_max: 0.90
+  delta_e: 0.02
+  latency_budget_ms: 20.0   # number, or "auto" = auto_budget_factor x static-transformer P95 at low load
+  auto_budget_factor: 1.35  # [derived from paper] 20 ms budget / 14.8 ms static P95
+  hysteresis_ms: 2.0
+  interval_s: 1.0
+  settle_intervals: 3       # [impl] recovery = no config change for N intervals
+  latency_signal: "end_to_end"   # end_to_end (queue+service) | service
+
+# ----------------------------------------------------------------------
+# Experiments
+# ----------------------------------------------------------------------
+experiments:
+  seeds: [0, 1, 2, 3, 4]          # [paper] n = 5 independent runs
+  ci_level: 0.95
+  tau_sweep: [0.60, 0.70, 0.80, 0.90, 0.95]   # [paper] S3
+  lambda_sweep: [0.1, 0.2, 0.3, 0.5, 0.7]     # [paper] S2
+  save_checkpoints_for_seeds: [0]
+
+workload:
+  # [paper] S11 - arrival rate (units/s) and duration (s)
+  conditions:
+    low:        {rate: 10,  duration: 60}
+    moderate:   {rate: 25,  duration: 60}
+    high:       {rate: 50,  duration: 60}
+    burst:      {rate: 100, duration: 10}
+    sustained_overload: {rate: 100, duration: 60}
+  duration_scale: 1.0             # profiles shrink this for quick runs
+  arrival_process: "poisson"      # poisson | constant
+  replay_datasets: [ember, malmem, cicids]   # mixed stream of all modalities
+  replay_partition: "test_and_holdout"
+  batch_size: 1                   # [impl] units per inference call
+  workers: 2                      # [impl] concurrent inference workers
+  warmup_units: 50                # [impl] discarded before measuring
+  repetitions: 3                  # [impl] repetitions of each replay
+  drain_timeout_s: 30             # units not finished by then count as not completed
+  reference_condition: "moderate" # used for Tables 5, 9 and S10
+  transition_schedule: [low, moderate, high, burst, moderate, high, low]
+  transition_segment_s: 20
+  sensitivity_schedule: [low, moderate, high, burst, moderate, low]
+  sensitivity_segment_s: 20
+  sensitivity_repetitions: 1
+  saturation_units: 1500          # closed-loop units for saturation throughput
+  resource_sample_s: 0.5
+
+# ----------------------------------------------------------------------
+# Reporting
+# ----------------------------------------------------------------------
+reporting:
+  aggregate: "micro"        # micro (pooled predictions) | macro (mean of datasets) for Tables 4, 10, S6
+  bundle_checkpoints: false # include seed-0 model checkpoints in the release ZIP
+  # files and folders of the code folder that are NOT copied into the release ZIP
+  bundle_exclude: [".git", "runs", "experiments", "__pycache__", ".pytest_cache",
+                   "PROGRESS.md", "GUIDE.md", "local.yaml"]
+
+# Sources for the Table of Materials (versions are read from the environment)
+materials:
+  software:
+    - {name: PyTorch, module: torch, source: "PyTorch Foundation", url: "https://pytorch.org"}
+    - {name: Transformers, module: transformers, source: "Hugging Face", url: "https://github.com/huggingface/transformers"}
+    - {name: scikit-learn, module: sklearn, source: "scikit-learn developers", url: "https://scikit-learn.org"}
+    - {name: NumPy, module: numpy, source: "NumPy developers", url: "https://numpy.org"}
+    - {name: pandas, module: pandas, source: "pandas developers", url: "https://pandas.pydata.org"}
+    - {name: SciPy, module: scipy, source: "SciPy developers", url: "https://scipy.org"}
+    - {name: Matplotlib, module: matplotlib, source: "Matplotlib developers", url: "https://matplotlib.org"}
+    - {name: psutil, module: psutil, source: "G. Rodola", url: "https://github.com/giampaolo/psutil", comment: "CPU / memory sampling"}
+    - {name: PyYAML, module: yaml, source: "PyYAML developers", url: "https://pyyaml.org"}
+    - {name: openpyxl, module: openpyxl, source: "openpyxl developers", url: "https://openpyxl.readthedocs.io"}
+    - {name: Streamlit, module: streamlit, source: "Snowflake Inc.", url: "https://streamlit.io", comment: "results dashboard"}
+  datasets:
+    - {name: EMBER, category: Dataset, source: "Elastic", version: "ember2018 (feature version 2)", url: "https://github.com/elastic/ember", comment: "doi:10.48550/arXiv.1804.04637"}
+    - {name: CIC-MalMem-2022, category: Dataset, source: "Canadian Institute for Cybersecurity, UNB", version: "Obfuscated-MalMem2022.csv", url: "https://www.unb.ca/cic/datasets/malmem-2022.html", comment: "doi:10.5220/0010908200003120"}
+    - {name: CICIDS2017, category: Dataset, source: "Canadian Institute for Cybersecurity, UNB", version: "MachineLearningCVE CSVs", url: "https://www.unb.ca/cic/datasets/ids-2017.html", comment: "doi:10.5220/0006639801080116"}
+  models:
+    - {name: BERT-base (uncased), category: Pretrained model, source: "Google / Hugging Face Hub", version: "bert-base-uncased", url: "https://huggingface.co/bert-base-uncased", comment: "teacher initialisation"}
+    - {name: TinyBERT General 4L-312D, category: Pretrained model, source: "Huawei Noah's Ark Lab / Hugging Face Hub", version: "huawei-noah/TinyBERT_General_4L_312D", url: "https://huggingface.co/huawei-noah/TinyBERT_General_4L_312D", comment: "student initialisation"}
